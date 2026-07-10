@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gizlilik Politikası — Nefes Kod</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,450;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#16211D; --ink-soft:#4A564D; --mist:#EFEDE4; --paper:#FAF8F2;
+    --teal-deep:#12262A; --teal:#2F6B63; --gold:#D9A441; --line:rgba(22,33,29,0.13);
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:'Inter',sans-serif;line-height:1.7;}
+  .wrap{max-width:760px;margin:0 auto;padding:0 24px 100px;}
+  header{background:var(--teal-deep);color:var(--paper);padding:50px 0;margin-bottom:50px;}
+  header .wrap{padding-bottom:0;}
+  h1{font-family:'Fraunces',serif;font-weight:450;font-size:clamp(28px,4vw,38px);margin:0 0 8px;}
+  header p{color:rgba(250,248,242,0.7);margin:0;font-size:14px;}
+  h2{font-family:'Fraunces',serif;font-weight:600;font-size:20px;margin:44px 0 12px;color:var(--teal-deep);}
+  p,li{font-size:15px;color:var(--ink-soft);}
+  strong{color:var(--ink);}
+  .placeholder{background:rgba(217,164,65,0.18);color:#8A6420;padding:1px 6px;border-radius:4px;font-family:monospace;font-size:13px;}
+  .note{background:var(--mist);border-radius:12px;padding:18px 22px;font-size:13.5px;margin-top:60px;}
+  a{color:var(--teal);}
+  table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14px;}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);color:var(--ink-soft);}
+  th{color:var(--ink);font-weight:600;}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>Gizlilik Politikası ve KVKK Aydınlatma Metni</h1><p>Son güncelleme: <span class="placeholder">[TARİH]</span></p></div></header>
+<div class="wrap">
+
+<p>Bu metin, <strong>Nefes Kod</strong> web sitesi ve uygulaması (bundan sonra "Platform") üzerinden sunulan hizmetler kapsamında, 6698 sayılı Kişisel Verilerin Korunması Kanunu ("KVKK") uyarınca veri sorumlusu sıfatıyla kişisel verilerinizin nasıl işlendiğini açıklamak amacıyla hazırlanmıştır.</p>
+
+<h2>1. Veri Sorumlusu</h2>
+<p>
+  Unvan: <span class="placeholder">[ŞİRKET/ŞAHIS ŞİRKETİ UNVANI]</span><br>
+  Adres: <span class="placeholder">[İŞLETME ADRESİ]</span><br>
+  Vergi Dairesi / No: <span class="placeholder">[VERGİ DAİRESİ / NO]</span><br>
+  MERSİS No: <span class="placeholder">[MERSİS NO — varsa]</span><br>
+  E-posta: <span class="placeholder">[İLETİŞİM E-POSTASI]</span>
+</p>
+
+<h2>2. Hangi Verileri Topluyoruz</h2>
+<table>
+<tr><th>Veri Kategorisi</th><th>Örnek</th><th>Kaynağı</th></tr>
+<tr><td>Kimlik / iletişim</td><td>E-posta adresi</td><td>Hesap oluşturma</td></tr>
+<tr><td>Hesap güvenliği</td><td>Şifre (şifrelenmiş/hash olarak saklanır)</td><td>Hesap oluşturma</td></tr>
+<tr><td>Anket / analiz verisi</td><td>Nefes alışkanlıkları ve semptomlarla ilgili anket cevapları, hesaplanan skorlar</td><td>Nefes analizi anketi</td></tr>
+<tr><td>Program ilerleme verisi</td><td>Tamamlanan gün/seans bilgisi, kontrol duraklaması ölçümleri (saniye)</td><td>21 günlük program kullanımı</td></tr>
+<tr><td>Ödeme kaydı</td><td>Tutar, tarih, işlem referansı</td><td>Ödeme sağlayıcısı (iyzico)</td></tr>
+</table>
+<p><strong>Önemli:</strong> Kart bilgileriniz (kart numarası, CVV vb.) Platform'un sunucularına hiçbir şekilde ulaşmaz veya saklanmaz; bu bilgiler doğrudan ödeme kuruluşu iyzico'nun PCI-DSS uyumlu altyapısında işlenir.</p>
+
+<h2>3. Özel Nitelikli Veri Notu</h2>
+<p>Anket cevaplarınız, nefesle ilişkili fiziksel/duygusal semptomlarınıza dair bilgiler içerebildiğinden sağlık verisiyle ilişkilendirilebilir nitelikte olabilir. Bu veriler <strong>tıbbi teşhis veya tedavi amacıyla değil</strong>, yalnızca size kişiselleştirilmiş bir nefes eğitimi önerisi sunmak amacıyla işlenir. Bu tür verilerin işlenmesi, hesap oluşturma sırasında verdiğiniz <strong>açık rızaya</strong> dayanır; rızanızı istediğiniz zaman geri çekebilirsiniz.</p>
+
+<h2>4. Verilerin İşlenme Amaçları</h2>
+<ul>
+  <li>Kişiye özel nefes analizi sonucunu hesaplamak ve göstermek</li>
+  <li>21 günlük eğitim programına erişim ve ilerleme takibi sağlamak</li>
+  <li>Satın alma işlemlerini gerçekleştirmek ve faturalandırmak</li>
+  <li>Hesap güvenliğini sağlamak (kimlik doğrulama)</li>
+  <li>Yasal yükümlülüklerin yerine getirilmesi (fatura, muhasebe kayıtları)</li>
+</ul>
+
+<h2>5. Verilerin Aktarıldığı Taraflar</h2>
+<table>
+<tr><th>Taraf</th><th>Amaç</th><th>Konum</th></tr>
+<tr><td>Supabase Inc.</td><td>Veritabanı barındırma, kimlik doğrulama altyapısı</td><td>Yurt dışı sunucu (bölge: <span class="placeholder">[SUPABASE PROJE BÖLGESİ]</span>)</td></tr>
+<tr><td>iyzico</td><td>Ödeme işleme</td><td>Türkiye</td></tr>
+<tr><td>Netlify Inc.</td><td>Web sitesi barındırma</td><td>Yurt dışı sunucu</td></tr>
+</table>
+<p>Verilerin yurt dışında barındırılan sunuculara aktarılması, KVKK md. 9 kapsamında açık rızanıza dayanılarak gerçekleştirilmektedir.</p>
+
+<h2>6. Saklama Süresi</h2>
+<p>Kişisel verileriniz, hesabınız aktif olduğu sürece ve ilgili mevzuatta öngörülen zamanaşımı süreleri boyunca (örn. ödeme/fatura kayıtları için Vergi Usul Kanunu uyarınca 5 yıl) saklanır. Hesabınızın silinmesini talep etmeniz halinde, yasal saklama zorunluluğu bulunan kayıtlar hariç tüm verileriniz silinir.</p>
+
+<h2>7. KVKK Kapsamındaki Haklarınız (madde 11)</h2>
+<ul>
+  <li>Kişisel verinizin işlenip işlenmediğini öğrenme</li>
+  <li>İşlenmişse buna ilişkin bilgi talep etme</li>
+  <li>İşlenme amacını ve amacına uygun kullanılıp kullanılmadığını öğrenme</li>
+  <li>Eksik/yanlış işlenmişse düzeltilmesini isteme</li>
+  <li>Silinmesini veya yok edilmesini isteme</li>
+  <li>İşlemeye itiraz etme</li>
+</ul>
+<p>Bu haklarınızı kullanmak için <span class="placeholder">[İLETİŞİM E-POSTASI]</span> adresine başvurabilirsiniz. Ayrıca uygulama içinden "Verilerimi indir" ve "Hesabımı sil" seçeneklerini doğrudan kullanabilirsiniz.</p>
+
+<h2>8. Çerezler</h2>
+<p>Platform, oturumunuzu açık tutmak için teknik olarak zorunlu kimlik doğrulama belirteçleri (token) kullanır. Reklam veya üçüncü taraf takip amaçlı çerez kullanılmamaktadır.</p>
+
+<h2>9. İletişim</h2>
+<p>Bu politikayla ilgili sorularınız için: <span class="placeholder">[İLETİŞİM E-POSTASI]</span></p>
+
+<div class="note">Bu sayfa <span class="placeholder">[KÖŞELİ PARANTEZLİ]</span> alanların işletme bilgilerinle doldurulmasından sonra yayına hazırdır. Şirket türün (şahıs/limited) netleştiğinde bu metnin bir hukuk danışmanı tarafından son kez gözden geçirilmesini öneririz.</div>
+</div>
+</body>
+</html>

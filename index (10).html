@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nefesini Dinle — Kişisel Nefes Analizi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,450;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#16211D;
+    --ink-soft:#4A564D;
+    --mist:#EFEDE4;
+    --paper:#FAF8F2;
+    --teal-deep:#12262A;
+    --teal:#2F6B63;
+    --teal-soft:#7FA79E;
+    --gold:#D9A441;
+    --gold-soft:#F0CE8A;
+    --rose:#E19178;
+    --sage:#7FA184;
+    --danger:#C1666B;
+    --line:rgba(22,33,29,0.13);
+    --line-invert:rgba(250,248,242,0.18);
+    --shadow:0 20px 60px -25px rgba(18,38,42,0.35);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{
+    font-family:'Fraunces',serif;
+    font-weight:450;
+    letter-spacing:-0.01em;
+    color:var(--ink);
+    margin:0;
+  }
+  .mono{font-family:'JetBrains Mono',monospace;}
+  img,svg{display:block;max-width:100%;}
+  a{color:inherit;}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 28px;}
+  section{position:relative;}
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12.5px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--gold);
+    display:flex;align-items:center;gap:10px;
+    margin-bottom:18px;
+  }
+  .eyebrow::before{content:"";width:22px;height:1px;background:var(--gold);display:inline-block;}
+  button{font-family:'Inter',sans-serif;cursor:pointer;}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    padding:15px 28px;border-radius:100px;border:none;
+    font-size:15.5px;font-weight:600;letter-spacing:0.01em;
+    transition:transform .25s ease, box-shadow .25s ease, background .25s ease;
+  }
+  .btn-primary{background:var(--gold);color:var(--teal-deep);box-shadow:0 12px 30px -12px rgba(217,164,65,0.6);}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 36px -12px rgba(217,164,65,0.75);}
+  .btn-ghost{background:transparent;color:var(--paper);border:1px solid var(--line-invert);}
+  .btn-ghost:hover{background:rgba(250,248,242,0.08);}
+  .btn-dark{background:var(--teal-deep);color:var(--paper);}
+  .btn-dark:hover{transform:translateY(-2px);}
+  .btn:disabled{opacity:0.35;cursor:not-allowed;transform:none !important;}
+  :focus-visible{outline:2px solid var(--gold);outline-offset:3px;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background:radial-gradient(ellipse 120% 90% at 50% -10%, #1E4249 0%, var(--teal-deep) 55%, #0C1A1D 100%);
+    color:var(--paper);
+    padding:26px 0 90px;
+    overflow:hidden;
+  }
+  .nav{display:flex;justify-content:space-between;align-items:center;padding:12px 0 60px;}
+  .brand{font-family:'Fraunces',serif;font-size:20px;font-weight:500;letter-spacing:-0.01em;display:flex;align-items:center;gap:10px;}
+  .brand .dot{width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 5px rgba(217,164,65,0.18);}
+  .hero-grid{display:grid;grid-template-columns:1.15fr 0.85fr;gap:40px;align-items:center;}
+  .hero h1{font-size:clamp(34px,4.6vw,58px);line-height:1.08;font-weight:450;}
+  .hero h1 em{font-style:italic;color:var(--gold-soft);font-weight:400;}
+  .hero p.lead{font-size:18px;color:rgba(250,248,242,0.78);max-width:520px;margin:22px 0 34px;}
+  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap;}
+  .hero-meta{margin-top:34px;display:flex;gap:28px;font-size:13px;color:rgba(250,248,242,0.6);}
+  .hero-meta b{color:var(--paper);font-family:'JetBrains Mono',monospace;font-size:15px;display:block;}
+
+  .breath-orb-wrap{position:relative;display:flex;align-items:center;justify-content:center;height:420px;}
+  .breath-ring{position:absolute;border-radius:50%;border:1px solid rgba(217,164,65,0.28);}
+  .r1{width:420px;height:420px;}
+  .r2{width:340px;height:340px;}
+  .breath-orb{
+    width:190px;height:190px;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, #F0CE8A 0%, #D9A441 38%, #B5793A 75%);
+    box-shadow:0 0 90px rgba(217,164,65,0.45), inset -14px -14px 40px rgba(0,0,0,0.25);
+    animation:breathe 8s ease-in-out infinite;
+  }
+  @keyframes breathe{
+    0%{transform:scale(0.82);}
+    45%{transform:scale(1.14);}
+    50%{transform:scale(1.14);}
+    95%{transform:scale(0.82);}
+    100%{transform:scale(0.82);}
+  }
+  .breath-label{
+    position:absolute;bottom:14px;left:50%;transform:translateX(-50%);
+    font-family:'JetBrains Mono',monospace;font-size:12.5px;letter-spacing:0.12em;
+    color:rgba(250,248,242,0.65);text-transform:uppercase;
+  }
+  @media (prefers-reduced-motion: reduce){
+    .breath-orb{animation:none;}
+  }
+
+  /* ---------- INFO / WHY ---------- */
+  .info{padding:100px 0;background:var(--paper);}
+  .info-head{max-width:640px;margin-bottom:56px;}
+  .info-head h2{font-size:clamp(26px,3.2vw,38px);}
+  .info-head p{color:var(--ink-soft);font-size:16.5px;margin-top:14px;}
+  .info-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden;}
+  .info-card{background:var(--paper);padding:34px 32px;}
+  .info-card .num{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--teal);letter-spacing:0.1em;}
+  .info-card h3{font-size:19px;margin:14px 0 10px;font-weight:500;}
+  .info-card p{color:var(--ink-soft);font-size:14.5px;margin:0;}
+
+  .areas{padding:0 0 100px;background:var(--paper);}
+  .areas-inner{background:var(--teal-deep);border-radius:22px;padding:52px;color:var(--paper);}
+  .areas h3{font-size:22px;font-weight:500;margin-bottom:26px;color:var(--paper);}
+  .chip-row{display:flex;flex-wrap:wrap;gap:12px;}
+  .chip{
+    border:1px solid var(--line-invert);border-radius:100px;padding:11px 20px;
+    font-size:14px;color:rgba(250,248,242,0.9);display:flex;align-items:center;gap:8px;
+  }
+  .chip .dot2{width:6px;height:6px;border-radius:50%;background:var(--gold);}
+
+  /* ---------- SURVEY ---------- */
+  .survey{padding:100px 0;background:var(--mist);}
+  .survey-head{max-width:640px;margin:0 auto 40px;text-align:center;}
+  .survey-head h2{font-size:clamp(26px,3.2vw,36px);}
+  .survey-head p{color:var(--ink-soft);margin-top:12px;font-size:15.5px;}
+  .progress-track{max-width:640px;margin:0 auto 46px;height:5px;background:rgba(22,33,29,0.1);border-radius:10px;overflow:hidden;}
+  .progress-fill{height:100%;background:linear-gradient(90deg,var(--teal),var(--gold));width:0%;transition:width .5s ease;}
+  .survey-card{
+    max-width:640px;margin:0 auto;background:var(--paper);border-radius:20px;padding:44px;
+    box-shadow:var(--shadow);border:1px solid var(--line);
+  }
+  .cat-label{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:var(--teal);margin-bottom:8px;}
+  .q-count{font-size:13px;color:var(--ink-soft);margin-bottom:26px;}
+  .question{display:none;}
+  .question.active{display:block;animation:fadein .4s ease;}
+  @keyframes fadein{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+  .question h4{font-size:20px;font-weight:450;line-height:1.35;margin-bottom:26px;}
+  .scale{display:flex;flex-direction:column;gap:10px;}
+  .scale button{
+    text-align:left;padding:15px 20px;border-radius:12px;border:1px solid var(--line);
+    background:var(--paper);font-size:15px;color:var(--ink);display:flex;align-items:center;justify-content:space-between;
+    transition:all .2s ease;
+  }
+  .scale button:hover{border-color:var(--teal-soft);background:rgba(127,167,158,0.08);}
+  .scale button.selected{border-color:var(--teal);background:rgba(47,107,99,0.1);}
+  .scale button .tag{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--ink-soft);}
+  .survey-nav{display:flex;justify-content:space-between;margin-top:32px;}
+  .link-btn{background:none;border:none;color:var(--ink-soft);font-size:14px;text-decoration:underline;text-underline-offset:3px;}
+  .disclaimer{max-width:640px;margin:26px auto 0;font-size:12.5px;color:var(--ink-soft);text-align:center;line-height:1.6;}
+
+  /* ---------- RESULTS ---------- */
+  .results{padding:100px 0;background:var(--paper);display:none;}
+  .results.active{display:block;}
+  .results-head{max-width:680px;margin-bottom:12px;}
+  .score-hero{
+    display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center;
+    background:var(--teal-deep);border-radius:22px;padding:44px;color:var(--paper);margin:36px 0 56px;
+  }
+  .score-circle{position:relative;width:150px;height:150px;flex-shrink:0;}
+  .score-circle svg{transform:rotate(-90deg);}
+  .score-circle .num{
+    position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  }
+  .score-circle .num b{font-family:'Fraunces',serif;font-size:38px;font-weight:450;}
+  .score-circle .num span{font-size:11px;color:rgba(250,248,242,0.6);text-transform:uppercase;letter-spacing:0.08em;}
+  .score-hero h3{font-size:23px;font-weight:500;color:var(--paper);margin-bottom:10px;}
+  .score-hero p{color:rgba(250,248,242,0.75);font-size:15px;margin:0;}
+
+  .dim-list{display:flex;flex-direction:column;gap:22px;margin-bottom:60px;}
+  .dim-row{display:grid;grid-template-columns:220px 1fr 90px;gap:20px;align-items:center;}
+  .dim-name{font-size:15px;font-weight:600;}
+  .dim-name small{display:block;font-weight:400;color:var(--ink-soft);font-size:12.5px;margin-top:3px;}
+  .dim-bar-track{position:relative;height:10px;background:var(--mist);border-radius:10px;}
+  .dim-bar-ideal{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink);opacity:0.25;left:100%;}
+  .dim-bar-fill{height:100%;border-radius:10px;background:linear-gradient(90deg,var(--rose),var(--gold));transition:width 1s ease;}
+  .dim-score{font-family:'JetBrains Mono',monospace;font-size:14px;text-align:right;}
+  .dim-note{grid-column:1/-1;font-size:13.5px;color:var(--ink-soft);margin-top:-8px;padding-left:0;}
+
+  .focus-box{background:var(--sage);background:linear-gradient(135deg,#7FA184,#5E8869);border-radius:18px;padding:34px 38px;color:#fff;margin-bottom:70px;}
+  .focus-box .eyebrow{color:#EAF3E7;}
+  .focus-box .eyebrow::before{background:#EAF3E7;}
+  .focus-box h3{color:#fff;font-size:21px;font-weight:500;margin-bottom:10px;}
+  .focus-box p{margin:0;color:rgba(255,255,255,0.92);font-size:15px;max-width:640px;}
+
+  /* ---------- SOURCES TABLE ---------- */
+  .sources{padding:0 0 100px;background:var(--paper);}
+  .sources-head{max-width:640px;margin-bottom:36px;}
+  .table-wrap{border:1px solid var(--line);border-radius:16px;overflow:hidden;}
+  table{width:100%;border-collapse:collapse;font-size:14.5px;}
+  thead th{
+    text-align:left;background:var(--teal-deep);color:var(--paper);padding:15px 20px;
+    font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:0.08em;text-transform:uppercase;font-weight:500;
+  }
+  tbody td{padding:16px 20px;border-top:1px solid var(--line);vertical-align:top;color:var(--ink-soft);}
+  tbody td.name{color:var(--ink);font-weight:600;}
+  tbody tr:nth-child(odd){background:rgba(239,237,228,0.5);}
+  .badge{display:inline-block;padding:3px 10px;border-radius:100px;font-size:11px;font-family:'JetBrains Mono',monospace;letter-spacing:0.04em;}
+  .badge-east{background:rgba(217,164,65,0.18);color:#8A6420;}
+  .badge-west{background:rgba(47,107,99,0.16);color:#204F49;}
+
+  /* ---------- PROGRAM ---------- */
+  .program{padding:100px 0 60px;background:var(--mist);}
+  .program-head{max-width:680px;margin-bottom:20px;}
+  .weeks{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:44px 0 44px;}
+  .week-card{background:var(--paper);border-radius:16px;padding:26px;border:1px solid var(--line);}
+  .week-card .wk-eyebrow{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--teal);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:8px;}
+  .week-card h4{font-size:18px;font-weight:500;margin-bottom:14px;}
+  .day-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:13.5px;color:var(--ink-soft);}
+  .day-row:first-of-type{border-top:none;}
+  .day-num{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--ink);width:20px;flex-shrink:0;}
+  .lock-icon{margin-left:auto;opacity:0.4;flex-shrink:0;}
+
+  .paywall{
+    background:var(--teal-deep);border-radius:22px;padding:52px;color:var(--paper);
+    display:grid;grid-template-columns:1.2fr 0.8fr;gap:40px;align-items:center;
+  }
+  .paywall h3{color:var(--paper);font-size:26px;font-weight:500;margin-bottom:14px;}
+  .paywall p{color:rgba(250,248,242,0.75);font-size:15px;margin:0 0 20px;max-width:440px;}
+  .feature-list{list-style:none;padding:0;margin:0 0 26px;display:flex;flex-direction:column;gap:10px;}
+  .feature-list li{display:flex;gap:10px;font-size:14.5px;color:rgba(250,248,242,0.88);align-items:flex-start;}
+  .feature-list li::before{content:"✓";color:var(--gold);font-weight:700;flex-shrink:0;}
+  .price-card{background:rgba(250,248,242,0.06);border:1px solid var(--line-invert);border-radius:18px;padding:32px;text-align:center;}
+  .price-card .amount{font-family:'Fraunces',serif;font-size:44px;color:var(--paper);}
+  .price-card .amount span{font-size:16px;color:rgba(250,248,242,0.6);}
+  .price-card .period{font-size:13px;color:rgba(250,248,242,0.6);margin-bottom:22px;}
+  .price-card .btn{width:100%;justify-content:center;margin-bottom:10px;}
+  .price-card .fine{font-size:11.5px;color:rgba(250,248,242,0.45);}
+
+  .unlocked-panel{display:none;}
+  .unlocked-panel.active{display:block;}
+  .unlocked-banner{background:var(--sage);color:#fff;border-radius:14px;padding:18px 24px;margin-bottom:20px;font-size:14.5px;display:flex;align-items:center;gap:10px;}
+  .safety-note{background:rgba(193,102,107,0.1);border:1px solid rgba(193,102,107,0.3);border-radius:14px;padding:18px 22px;font-size:13px;color:#7A3438;margin-bottom:34px;line-height:1.6;}
+
+  .day-accordion{border:1px solid var(--line);border-radius:14px;margin-bottom:14px;overflow:hidden;background:var(--paper);}
+  .day-accordion-head{
+    display:flex;align-items:center;gap:16px;padding:18px 22px;cursor:pointer;user-select:none;
+    background:var(--paper);border:none;width:100%;text-align:left;
+  }
+  .day-accordion-head .dnum{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--teal);background:rgba(47,107,99,0.1);border-radius:8px;padding:5px 10px;flex-shrink:0;}
+  .day-accordion-head .dtitle{font-size:16px;font-weight:600;flex:1;}
+  .day-accordion-head .dweek{font-size:12px;color:var(--ink-soft);font-family:'JetBrains Mono',monospace;flex-shrink:0;}
+  .day-accordion-head .chev{transition:transform .25s ease;flex-shrink:0;color:var(--ink-soft);}
+  .day-accordion.open .chev{transform:rotate(180deg);}
+  .day-accordion-body{max-height:0;overflow:hidden;transition:max-height .35s ease;}
+  .day-accordion.open .day-accordion-body{max-height:900px;}
+  .day-sessions{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--line);}
+  .session-block{padding:22px;}
+  .session-block:first-child{border-right:1px solid var(--line);}
+  .session-label{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--gold);margin-bottom:4px;display:flex;justify-content:space-between;}
+  .session-block ol{margin:12px 0 0;padding-left:18px;font-size:13.5px;color:var(--ink-soft);}
+  .session-block ol li{margin-bottom:7px;}
+  .session-source{font-size:11.5px;color:var(--teal);margin-top:12px;font-style:italic;}
+  @media (max-width:700px){
+    .day-sessions{grid-template-columns:1fr;}
+    .session-block:first-child{border-right:none;border-bottom:1px solid var(--line);}
+  }
+
+  footer{padding:50px 0;background:var(--ink);color:rgba(250,248,242,0.55);font-size:13px;text-align:center;}
+  footer .wrap{border-top:1px solid rgba(250,248,242,0.1);padding-top:30px;}
+
+  @media (max-width:860px){
+    .hero-grid{grid-template-columns:1fr;}
+    .breath-orb-wrap{height:280px;}
+    .info-grid{grid-template-columns:1fr;}
+    .weeks{grid-template-columns:1fr;}
+    .paywall{grid-template-columns:1fr;}
+    .score-hero{grid-template-columns:1fr;text-align:center;}
+    .score-circle{margin:0 auto;}
+    .dim-row{grid-template-columns:1fr;gap:8px;}
+    .dim-score{text-align:left;}
+    table{font-size:13px;}
+    .areas-inner{padding:32px 24px;}
+  }
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="wrap">
+    <div class="nav">
+      <div class="brand"><span class="dot"></span>Nefes&nbsp;Kod</div>
+      <div id="authStatus" style="font-size:13px;color:rgba(250,248,242,0.75);display:flex;align-items:center;gap:14px;">
+        <span>Analiz ücretsizdir · Eğitim programı ayrı satılır</span>
+      </div>
+    </div>
+    <div class="hero-grid">
+      <div>
+        <h1>Vücudun yıllardır<br>sana bir şey <em>söylüyor.</em><br>Nefesini dinle.</h1>
+        <p class="lead">Açıklayamadığın yorgunluk, gerginlik, uykusuzluk ya da dağınık zihin... belki de cevap düşündüğünden çok daha yakın: nefes alış şeklinde. 2 dakikalık bilimsel bir anketle kendi nefes profilini çıkar.</p>
+        <div class="hero-ctas">
+          <button class="btn btn-primary" onclick="goToSurvey()">Nefesini Analiz Et — Ücretsiz</button>
+          <button class="btn btn-ghost" onclick="document.getElementById('info').scrollIntoView()">Önce nedenini öğren</button>
+        </div>
+        <div class="hero-meta">
+          <div><b>16</b>kişiselleştirilmiş soru</div>
+          <div><b>5</b>nefes boyutu analizi</div>
+          <div><b>21</b>günlük gelişim programı</div>
+        </div>
+      </div>
+      <div class="breath-orb-wrap">
+        <div class="breath-ring r1"></div>
+        <div class="breath-ring r2"></div>
+        <div class="breath-orb"></div>
+        <div class="breath-label" id="breathLabel">nefes al</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= INFO ================= -->
+<section class="info" id="info">
+  <div class="wrap">
+    <div class="info-head">
+      <div class="eyebrow">Neden nefes</div>
+      <h2>Günde 20.000 kez tekrarladığın, ama hiç düşünmediğin alışkanlık.</h2>
+      <p>Nefes, bilinçli kontrol edebildiğin tek otonom işlev. Bu yüzden hem sinir sistemine giden en hızlı yol, hem de günlük semptomların çoğunun sessiz kaynağı.</p>
+    </div>
+    <div class="info-grid">
+      <div class="info-card">
+        <div class="num">01</div>
+        <h3>Nefes, sinir sisteminin uzaktan kumandasıdır</h3>
+        <p>Nefesin hızını ve derinliğini değiştirmek, otonom sinir sistemini saniyeler içinde "tehlike" ya da "güvende" moduna geçirebilir.</p>
+      </div>
+      <div class="info-card">
+        <div class="num">02</div>
+        <h3>Ağızdan mı, burundan mı?</h3>
+        <p>Nefesin nereden alındığı; uyku kalitesini, gün içi enerjini, hatta çene ve diş yapının gelişimini uzun vadede etkileyebilir.</p>
+      </div>
+      <div class="info-card">
+        <div class="num">03</div>
+        <h3>Sığ nefes, sığ bir yaşam hissi yaratır</h3>
+        <p>Göğüsten alınan yüzeysel nefes, bedeni fark ettirmeden sürekli tetikte tutabilir; bu da gerginlik ve yorgunluk olarak geri döner.</p>
+      </div>
+      <div class="info-card">
+        <div class="num">04</div>
+        <h3>Doğru soru, doğru veriyi getirir</h3>
+        <p>Nefes alışkanlıklarını doğrudan sormak yerine, günlük yaşadığın semptomlar üzerinden dolaylı olarak ölçmek çok daha gerçekçi bir profil verir.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="areas">
+    <div class="wrap">
+      <div class="areas-inner">
+        <h3>Nefes düzeni değiştiğinde, iyileşme görülebilecek alanlar</h3>
+        <div class="chip-row">
+          <div class="chip"><span class="dot2"></span>Uyku kalitesi</div>
+          <div class="chip"><span class="dot2"></span>Stres ve kaygı yönetimi</div>
+          <div class="chip"><span class="dot2"></span>Enerji ve odaklanma</div>
+          <div class="chip"><span class="dot2"></span>Sindirim ve karın gerginliği</div>
+          <div class="chip"><span class="dot2"></span>Duygu düzenleme</div>
+          <div class="chip"><span class="dot2"></span>Boyun / omuz / çene gerginliği</div>
+          <div class="chip"><span class="dot2"></span>Genel enerji seviyesi</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SURVEY ================= -->
+<section class="survey" id="survey">
+  <div class="wrap">
+    <div class="survey-head">
+      <div class="eyebrow" style="justify-content:center;">Kişisel Nefes Anketi</div>
+      <h2>Şimdi kendi nefes profilini çıkaralım</h2>
+      <p>Son 2-3 haftalık genel halini düşünerek, ilk aklına geleni işaretle. Doğru/yanlış cevap yok.</p>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="survey-card">
+      <div class="cat-label" id="catLabel">Nefes Alışkanlıkları</div>
+      <div class="q-count" id="qCount">Soru 1 / 16</div>
+      <div id="questionMount"></div>
+      <div class="survey-nav">
+        <button class="link-btn" id="backBtn" onclick="prevQuestion()" style="visibility:hidden;">← Geri</button>
+        <button class="link-btn" id="skipBtn" onclick="nextQuestion(true)">Bu soruyu atla →</button>
+      </div>
+    </div>
+    <p class="disclaimer">Bu anket ve analiz tıbbi teşhis, tanı ya da tedavi amacı taşımaz. Ciddi veya sürekli sağlık sorunların varsa lütfen bir sağlık uzmanına danış.</p>
+  </div>
+</section>
+
+<!-- ================= RESULTS ================= -->
+<section class="results" id="results">
+  <div class="wrap">
+    <div class="results-head">
+      <div class="eyebrow">Analiz Sonucun</div>
+      <h2>Nefes profilin, doğal ve dengeli nefes yapısıyla kıyaslandı</h2>
+    </div>
+
+    <div class="score-hero">
+      <div class="score-circle">
+        <svg width="150" height="150" viewBox="0 0 150 150">
+          <circle cx="75" cy="75" r="64" fill="none" stroke="rgba(250,248,242,0.15)" stroke-width="12"/>
+          <circle id="scoreArc" cx="75" cy="75" r="64" fill="none" stroke="url(#grad)" stroke-width="12" stroke-linecap="round" stroke-dasharray="402" stroke-dashoffset="402"/>
+          <defs><linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#E19178"/><stop offset="100%" stop-color="#D9A441"/>
+          </linearGradient></defs>
+        </svg>
+        <div class="num"><b id="scoreNum">0</b><span>/ 100 uyum</span></div>
+      </div>
+      <div>
+        <h3 id="scoreTitle">Profilin hazırlanıyor...</h3>
+        <p id="scoreDesc">Cevapların doğal nefes referansıyla karşılaştırılıyor.</p>
+      </div>
+    </div>
+
+    <div class="dim-list" id="dimList"></div>
+
+    <div class="focus-box">
+      <div class="eyebrow">Sana Özel Odak</div>
+      <h3 id="focusTitle">Öncelikli gelişim alanın</h3>
+      <p id="focusText"></p>
+    </div>
+  </div>
+
+  <!-- SOURCES -->
+  <div class="sources">
+    <div class="wrap">
+      <div class="sources-head">
+        <div class="eyebrow">Kaynakça</div>
+        <h2>Bu analiz hangi öğretilere dayanıyor</h2>
+        <p style="color:var(--ink-soft);margin-top:12px;">Anket soruları ve doğal nefes referansı, doğuda binlerce yıldır uygulanan kadim nefes öğretileri ile batıda geliştirilen klinik nefes yöntemlerinin ortak noktalarından derlendi.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Öğreti / Yöntem</th><th>Kaynak</th><th>Odaklandığı Alan</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="name">Pranayama <span class="badge badge-east">doğu</span></td><td>Yoga geleneği, Hindistan</td><td>Nadi Shodhana, Ujjayi ve Bhramari teknikleriyle nefes kontrolü üzerinden zihin-beden dengesi</td></tr>
+            <tr><td class="name">Dan Tien Nefesi <span class="badge badge-east">doğu</span></td><td>Taoist / Qigong geleneği, Çin</td><td>Karından nefes ile yaşam enerjisinin (Qi) dengelenmesi</td></tr>
+            <tr><td class="name">Anapanasati <span class="badge badge-east">doğu</span></td><td>Budist meditasyon geleneği</td><td>Nefes farkındalığı yoluyla zihinsel sükunet ve odaklanma</td></tr>
+            <tr><td class="name">Tanden Nefesi <span class="badge badge-east">doğu</span></td><td>Zen / Japon geleneği</td><td>Diyafram merkezli nefes ile duruş ve zihinsel netlik</td></tr>
+            <tr><td class="name">Buteyko Metodu <span class="badge badge-west">batı</span></td><td>Konstantin Buteyko, 20. yy</td><td>Azaltılmış nefes hacmi ile CO₂ toleransı ve aşırı nefes almanın (overbreathing) düzeltilmesi</td></tr>
+            <tr><td class="name">Polivagal Teori <span class="badge badge-west">batı</span></td><td>Dr. Stephen Porges</td><td>Nefes ile vagus siniri arasındaki ilişki üzerinden otonom sinir sistemi düzenlenmesi</td></tr>
+            <tr><td class="name">Rezonans (Coherent) Nefes <span class="badge badge-west">batı</span></td><td>Dr. Paul Lehrer, Dr. Richard Gevirtz</td><td>Kalp atım hızı değişkenliği (HRV) temelinde dakikada ~5.5-6 nefes optimum ritmi</td></tr>
+            <tr><td class="name">Oxygen Advantage <span class="badge badge-west">batı</span></td><td>Patrick McKeown</td><td>Nazal solunum ve nefes hacmi üzerinden günlük performans ve sağlık</td></tr>
+            <tr><td class="name">Box Breathing <span class="badge badge-west">batı</span></td><td>Klinik stres yönetimi uygulamaları</td><td>Eşit oranlı (kare) nefes ile sakinlik ve odaklanma</td></tr>
+            <tr><td class="name">Wim Hof Metodu <span class="badge badge-west">batı</span></td><td>Wim Hof, Hollanda</td><td>Kontrollü hiperventilasyon ve nefes tutma ile stres direnci geliştirme</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROGRAM -->
+  <div class="program">
+    <div class="wrap">
+      <div class="program-head">
+        <div class="eyebrow">21 Günlük Program</div>
+        <h2>Sabah ve akşam, maksimum 10 dakika, kademeli gelişim</h2>
+        <p style="color:var(--ink-soft);margin-top:12px;">Analizine göre önceliklendirilen bu program, üç haftada temel farkındalıktan kalıcı alışkanlığa doğru ilerler. Ayrıntılı egzersizler eğitime kayıt olduğunda açılır.</p>
+      </div>
+
+      <div class="weeks" id="weeksMount"></div>
+
+      <div class="unlocked-panel" id="unlockedPanel">
+        <div class="unlocked-banner">✓ Eğitim açıldı — aşağıda 21 günün tam sabah/akşam egzersizlerini bulabilirsin.</div>
+        <div class="safety-note">
+          <b>Genel güvenlik notu:</b> Egzersizleri oturarak veya uzanarak, güvenli bir ortamda yap. Araç kullanırken, yüzerken ya da ayakta dengeyi gerektiren durumlarda asla nefes tutma egzersizi yapma. Baş dönmesi, karıncalanma ya da rahatsızlık hissedersen egzersizi bırak ve normal nefese dön. Hamileysen, tansiyon/kalp rahatsızlığın, panik bozukluğun veya epilepsi gibi bir durumun varsa nefes tutma ve enerjilendirici nefes egzersizlerine başlamadan önce hekimine danış.
+        </div>
+        <div id="fullProgramMount"></div>
+      </div>
+
+      <div class="paywall" id="paywallBox">
+        <div>
+          <h3>21 Günlük Nefes Eğitimine Başla</h3>
+          <p>Analizine göre önceliklendirilmiş, güne 10 dakikadan az sığan, haftalık kademeli bir program.</p>
+          <ul class="feature-list">
+            <li>Her gün için sabah + akşam egzersiz videosu/rehberi</li>
+            <li>Analiz sonucuna göre önceliklendirilmiş odak alanları</li>
+            <li>Haftalık ilerleme takibi</li>
+            <li>Ömür boyu erişim, istediğin hızda ilerle</li>
+          </ul>
+        </div>
+        <div class="price-card">
+          <div class="amount">₺249<span>/tek seferlik</span></div>
+          <div class="period" id="periodText">Ömür boyu erişim · devam etmek için hesap gerekir</div>
+          <button class="btn btn-primary" id="startProgramBtn" onclick="handleStartProgram()">Programı Başlat</button>
+          <div class="fine">Demo ödeme akışı — gerçek tahsilat bir sonraki entegrasyon adımında eklenecek.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= AUTH MODAL ================= -->
+<div id="authModal" style="display:none;position:fixed;inset:0;background:rgba(18,38,42,0.55);z-index:50;align-items:center;justify-content:center;padding:20px;">
+  <div style="background:var(--paper);border-radius:18px;padding:36px;max-width:380px;width:100%;box-shadow:var(--shadow);">
+    <h3 style="font-size:20px;font-weight:500;margin-bottom:6px;">Devam etmek için hesap oluştur</h3>
+    <p style="font-size:13.5px;color:var(--ink-soft);margin:0 0 22px;">Anket sonucun bu hesaba bağlanacak, ödeme sonrası program buradan açılacak.</p>
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      <input id="authEmail" type="email" placeholder="E-posta" style="padding:13px 16px;border-radius:10px;border:1px solid var(--line);font-size:14px;font-family:'Inter',sans-serif;">
+      <input id="authPassword" type="password" placeholder="Şifre (en az 6 karakter)" style="padding:13px 16px;border-radius:10px;border:1px solid var(--line);font-size:14px;font-family:'Inter',sans-serif;">
+    </div>
+    <div id="authError" style="color:var(--danger);font-size:12.5px;margin-top:8px;min-height:16px;"></div>
+    <div style="display:flex;gap:10px;margin-top:16px;">
+      <button class="btn btn-dark" style="flex:1;justify-content:center;" onclick="handleAuth('signup')">Hesap Oluştur</button>
+      <button class="btn" style="flex:1;justify-content:center;background:var(--mist);color:var(--ink);" onclick="handleAuth('signin')">Giriş Yap</button>
+    </div>
+    <button class="link-btn" style="margin-top:16px;" onclick="closeAuthModal()">Vazgeç</button>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    Nefes Kod — bu uygulama eğitim ve genel farkındalık amaçlıdır, tıbbi teşhis veya tedavi yerine geçmez.<br>
+    Semptomların ciddi, ani başlangıçlı veya endişe verici ise lütfen bir hekime danış.
+    <div style="margin-top:22px;padding-top:22px;border-top:1px solid rgba(250,248,242,0.12);display:flex;flex-wrap:wrap;gap:22px;justify-content:center;font-size:12.5px;">
+      <a href="gizlilik-politikasi.html" style="color:rgba(250,248,242,0.6);">Gizlilik Politikası</a>
+      <a href="mesafeli-satis-sozlesmesi.html" style="color:rgba(250,248,242,0.6);">Mesafeli Satış Sözleşmesi</a>
+      <span style="color:rgba(250,248,242,0.6);">İletişim: [İLETİŞİM E-POSTASI]</span>
+      <span style="color:rgba(250,248,242,0.4);">Ödeme: Visa · Mastercard (iyzico ile)</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ================================================================
+   SUPABASE YAPILANDIRMASI
+   Bu iki değeri kendi Supabase projenin Settings > API sayfasından al.
+   ================================================================ */
+var SUPABASE_URL = 'https://hzteyjroemdbwairpixb.supabase.co';
+var SUPABASE_ANON_KEY = 'sb_publishable_OByREQuOd7TIDStk3e2_Iw_SeddLbH5';
+var sb = null;
+var currentUser = null;
+var isEntitled = false;
+var pendingSurveyPayload = null; // hesap açılmadan önce anket tamamlanırsa geçici tutulur
+var authIntent = null; // 'startProgram' akışını hesap sonrası devam ettirmek için
+
+function initSupabase(){
+  if(SUPABASE_URL.indexOf('YOUR-PROJECT') !== -1){
+    console.warn('Supabase yapılandırılmadı: SUPABASE_URL ve SUPABASE_ANON_KEY değerlerini gir.');
+    return;
+  }
+  sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  sb.auth.getSession().then(function(res){
+    var session = res.data.session;
+    if(session){ onAuthReady(session.user); }
+  });
+  sb.auth.onAuthStateChange(function(event, session){
+    if(session && session.user){ onAuthReady(session.user); }
+    else { currentUser = null; updateAuthUI(); }
+  });
+}
+
+function onAuthReady(user){
+  currentUser = user;
+  updateAuthUI();
+  flushPendingSurvey();
+  checkEntitlement();
+}
+
+function updateAuthUI(){
+  var el = document.getElementById('authStatus');
+  if(!el) return;
+  if(currentUser){
+    el.innerHTML = '<span>Merhaba, ' + currentUser.email + '</span><button class="link-btn" style="color:rgba(250,248,242,0.75);" onclick="handleSignOut()">Çıkış yap</button>';
+  } else {
+    el.innerHTML = '<span>Analiz ücretsizdir · Eğitim programı ayrı satılır</span>';
+  }
+}
+
+function handleSignOut(){
+  if(sb) sb.auth.signOut();
+  currentUser = null;
+  isEntitled = false;
+  updateAuthUI();
+}
+
+function openAuthModal(intent){
+  authIntent = intent || null;
+  document.getElementById('authError').textContent = '';
+  document.getElementById('authModal').style.display = 'flex';
+}
+function closeAuthModal(){
+  document.getElementById('authModal').style.display = 'none';
+}
+
+function handleAuth(mode){
+  if(!sb){ document.getElementById('authError').textContent = 'Supabase henüz yapılandırılmadı.'; return; }
+  var email = document.getElementById('authEmail').value.trim();
+  var pass = document.getElementById('authPassword').value;
+  var errEl = document.getElementById('authError');
+  errEl.textContent = '';
+  if(!email || pass.length < 6){
+    errEl.textContent = 'Geçerli bir e-posta ve en az 6 karakterli şifre gir.';
+    return;
+  }
+  var action = mode === 'signup' ? sb.auth.signUp({email:email, password:pass}) : sb.auth.signInWithPassword({email:email, password:pass});
+  action.then(function(res){
+    if(res.error){ errEl.textContent = res.error.message; return; }
+    closeAuthModal();
+    if(res.data.user){ onAuthReady(res.data.user); }
+    if(authIntent === 'startProgram'){ showPriceStep(); }
+  });
+}
+
+/* ---------------- survey persistence ---------------- */
+function flushPendingSurvey(){
+  if(pendingSurveyPayload && currentUser && sb){
+    sb.from('survey_responses').insert({
+      user_id: currentUser.id,
+      answers: pendingSurveyPayload.answers,
+      dimension_scores: pendingSurveyPayload.dimensionScores,
+      overall_score: pendingSurveyPayload.overallScore
+    }).then(function(res){
+      if(res.error) console.error('Anket kaydedilemedi:', res.error.message);
+      pendingSurveyPayload = null;
+    });
+  }
+}
+
+function saveSurveyResult(answersObj, dimensionScores, overallScore){
+  var payload = {answers: answersObj, dimensionScores: dimensionScores, overallScore: overallScore};
+  if(currentUser && sb){
+    pendingSurveyPayload = payload;
+    flushPendingSurvey();
+  } else {
+    pendingSurveyPayload = payload; // hesap açıldığında otomatik kaydedilecek
+  }
+}
+
+/* ---------------- entitlement / payment (demo) ---------------- */
+function checkEntitlement(){
+  if(!currentUser || !sb) return;
+  sb.from('enrollments').select('*').eq('user_id', currentUser.id).eq('payment_status','paid').then(function(res){
+    if(res.error){ console.error(res.error.message); return; }
+    if(res.data && res.data.length > 0){
+      isEntitled = true;
+      document.getElementById('paywallBox').style.display = 'none';
+      document.getElementById('unlockedPanel').classList.add('active');
+      document.querySelectorAll('.lock-icon').forEach(function(el){ el.style.display = 'none'; });
+      renderFullProgram();
+      loadProgress();
+    }
+  });
+}
+
+function handleStartProgram(){
+  if(!currentUser){
+    openAuthModal('startProgram');
+    return;
+  }
+  showPriceStep();
+}
+
+function showPriceStep(){
+  // Kullanıcı zaten giriş yaptı — demo ödeme adımına geç.
+  document.getElementById('periodText').textContent = 'Ömür boyu erişim · ' + currentUser.email + ' hesabına tanımlanacak';
+  document.getElementById('startProgramBtn').textContent = 'Ödemeyi Tamamla (Demo)';
+  document.getElementById('startProgramBtn').setAttribute('onclick', 'completeDemoPayment()');
+}
+
+function completeDemoPayment(){
+  if(!sb || !currentUser) return;
+  sb.from('enrollments').insert({
+    user_id: currentUser.id,
+    product_id: 'program_21_day',
+    payment_status: 'paid',
+    provider_ref: 'demo-' + Date.now(),
+    amount: 249,
+    purchased_at: new Date().toISOString()
+  }).then(function(res){
+    if(res.error){ alert('Ödeme kaydı oluşturulamadı: ' + res.error.message); return; }
+    isEntitled = true;
+    unlockProgramUI();
+  });
+}
+
+/* ---------------- progress tracking ---------------- */
+function markDayComplete(dayNumber, session){
+  if(!sb || !currentUser) return;
+  var field = session === 'morning' ? {morning_done:true} : {evening_done:true};
+  sb.from('program_progress').upsert(Object.assign({
+    user_id: currentUser.id, day_number: dayNumber, completed_at: new Date().toISOString()
+  }, field), {onConflict:'user_id,day_number'}).then(function(res){
+    if(res.error) console.error('İlerleme kaydedilemedi:', res.error.message);
+  });
+}
+
+function logControlPause(dayNumber, session, seconds){
+  if(!sb || !currentUser) return;
+  sb.from('control_pause_logs').insert({
+    user_id: currentUser.id, day_number: dayNumber, session: session, seconds: seconds
+  }).then(function(res){
+    if(res.error) console.error('Ölçüm kaydedilemedi:', res.error.message);
+  });
+}
+
+function loadProgress(){
+  if(!sb || !currentUser) return;
+  sb.from('program_progress').select('*').eq('user_id', currentUser.id).then(function(res){
+    if(res.error || !res.data) return;
+    res.data.forEach(function(row){
+      if(row.morning_done){ var m = document.getElementById('chk-'+row.day_number+'-morning'); if(m) m.checked = true; }
+      if(row.evening_done){ var e = document.getElementById('chk-'+row.day_number+'-evening'); if(e) e.checked = true; }
+    });
+  });
+}
+
+/* ---------------- breathing label sync ---------------- */
+(function(){
+  var label = document.getElementById('breathLabel');
+  var phase = 'in';
+  function tick(){
+    label.textContent = phase === 'in' ? 'nefes al' : 'nefes ver';
+    phase = phase === 'in' ? 'out' : 'in';
+  }
+  tick();
+  setInterval(tick, 4000);
+})();
+
+/* ---------------- question bank ---------------- */
+var QUESTIONS = [
+  {id:1, cat:'Nefes Alışkanlıkları', dim:'nasal', reverse:true, text:'Sabah uyandığında ağzın kuru mu oluyor ya da uyurken ağzının açık kaldığı söyleniyor mu?'},
+  {id:2, cat:'Nefes Alışkanlıkları', dim:'diaphragm', reverse:true, text:'Gün içinde nefes alırken göğsünün üst kısmının ve omuzlarının kalkıp indiğini fark ediyor musun?'},
+  {id:3, cat:'Nefes Alışkanlıkları', dim:'rhythm', reverse:true, text:'Sık sık iç çekme ya da derin "boşaltma" nefesleri alma ihtiyacı hissediyor musun?'},
+  {id:4, cat:'Nefes Alışkanlıkları', dim:'reactivity', reverse:true, text:'Stresli ya da endişeli bir anda nefesinin belirgin şekilde hızlandığını fark ediyor musun?'},
+  {id:5, cat:'Nefes Alışkanlıkları', dim:'tension', reverse:true, text:'Konuşurken, konsantre olurken ya da telefon başındayken nefesini kısa süreliğine tuttuğun oluyor mu?'},
+  {id:6, cat:'Nefes Alışkanlıkları', dim:'reactivity', reverse:true, text:'Fiziksel bir efor harcamadığın halde ara sıra nefes darlığı ya da "yeterince hava alamama" hissi yaşıyor musun?'},
+  {id:7, cat:'Nefes Alışkanlıkları', dim:'nasal', reverse:false, text:'Günün büyük bölümünde burnundan, tıkanmadan ve rahatça nefes alabiliyor musun?'},
+  {id:8, cat:'Nefes Alışkanlıkları', dim:'diaphragm', reverse:false, text:'Sakin bir anda nefes alırken karnının doğal olarak şişip söndüğünü hissedebiliyor musun?'},
+  {id:9, cat:'Fiziksel Belirtiler', dim:'tension', reverse:true, text:'Boyun, omuz veya çene bölgesinde sık gerginlik ya da ağrı yaşıyor musun?'},
+  {id:10, cat:'Fiziksel Belirtiler', dim:'rhythm', reverse:true, text:'Yeterince uyumana rağmen açıklayamadığın bir gün içi yorgunluk hissediyor musun?'},
+  {id:11, cat:'Fiziksel Belirtiler', dim:'rhythm', reverse:true, text:'Sık baş ağrısı, baş dönmesi ya da "sisli kafa" hissi yaşıyor musun?'},
+  {id:12, cat:'Fiziksel Belirtiler', dim:'diaphragm', reverse:true, text:'Şişkinlik, yavaş sindirim ya da karın bölgesinde gerginlik gibi sindirim sorunları yaşıyor musun?'},
+  {id:13, cat:'Duygusal ve Zihinsel', dim:'reactivity', reverse:true, text:'Kendini kolayca kaygılanan, gergin ya da tetikte hisseden biri olarak tanımlar mısın?'},
+  {id:14, cat:'Duygusal ve Zihinsel', dim:'rhythm', reverse:true, text:'Bir işe odaklanmakta ya da dikkatini uzun süre bir noktada tutmakta zorlanıyor musun?'},
+  {id:15, cat:'Duygusal ve Zihinsel', dim:'nasal', reverse:true, text:'Uykuya dalmakta zorlanıyor ya da gece sık sık uyanıyor musun?'},
+  {id:16, cat:'Duygusal ve Zihinsel', dim:'tension', reverse:true, text:'Ani sinirlilik ya da beklenmedik duygu değişimleri yaşadığın oluyor mu?'}
+];
+
+var LIKERT = [
+  {v:1, label:'Hiçbir zaman'},
+  {v:2, label:'Nadiren'},
+  {v:3, label:'Bazen'},
+  {v:4, label:'Sık sık'},
+  {v:5, label:'Hemen her zaman'}
+];
+
+var DIM_META = {
+  nasal:{label:'Burun Solunumu', desc:'Günlük nefesin ne kadarının burundan, filtrelenmiş ve nemlendirilmiş şekilde alındığı.'},
+  diaphragm:{label:'Diyafram Kullanımı', desc:'Nefesin göğüs yerine karın/diyafram merkezli alınıp alınmadığı.'},
+  rhythm:{label:'Nefes Ritmi & Düzenliliği', desc:'Nefesin düzenli, sakin ve öngörülebilir bir ritimde seyredip seyretmediği.'},
+  tension:{label:'Gerginlik & Nefes Tutma', desc:'Nefesin bedende tutulup tutulmadığı, boyun-omuz-çene bölgesindeki gerginlikle ilişkisi.'},
+  reactivity:{label:'Stres Tepkiselliği', desc:'Sinir sisteminin strese nefes yoluyla ne kadar hızlı ve şiddetli tepki verdiği.'}
+};
+
+var answers = {};
+var order = QUESTIONS.map(function(q){return q.id;});
+var currentIndex = 0;
+
+function goToSurvey(){
+  document.getElementById('survey').scrollIntoView({behavior:'smooth'});
+}
+
+function renderQuestion(){
+  var q = QUESTIONS[currentIndex];
+  document.getElementById('catLabel').textContent = q.cat;
+  document.getElementById('qCount').textContent = 'Soru ' + (currentIndex+1) + ' / ' + QUESTIONS.length;
+  document.getElementById('progressFill').style.width = ((currentIndex)/QUESTIONS.length*100) + '%';
+  document.getElementById('backBtn').style.visibility = currentIndex === 0 ? 'hidden' : 'visible';
+
+  var mount = document.getElementById('questionMount');
+  var selected = answers[q.id];
+  var html = '<div class="question active"><h4>' + q.text + '</h4><div class="scale">';
+  LIKERT.forEach(function(opt){
+    var sel = selected === opt.v ? ' selected' : '';
+    html += '<button class="' + sel.trim() + '" onclick="selectAnswer(' + q.id + ',' + opt.v + ')">' + opt.label + '<span class="tag">' + opt.v + '</span></button>';
+  });
+  html += '</div></div>';
+  mount.innerHTML = html;
+}
+
+function selectAnswer(qid, val){
+  answers[qid] = val;
+  renderQuestion();
+  setTimeout(function(){ nextQuestion(false); }, 260);
+}
+
+function nextQuestion(skip){
+  if(currentIndex < QUESTIONS.length - 1){
+    currentIndex++;
+    renderQuestion();
+  } else {
+    finishSurvey();
+  }
+}
+
+function prevQuestion(){
+  if(currentIndex > 0){
+    currentIndex--;
+    renderQuestion();
+  }
+}
+
+function finishSurvey(){
+  document.getElementById('progressFill').style.width = '100%';
+  computeResults();
+  document.getElementById('results').classList.add('active');
+  setTimeout(function(){
+    document.getElementById('results').scrollIntoView({behavior:'smooth'});
+  }, 150);
+}
+
+/* ---------------- scoring ---------------- */
+function computeResults(){
+  var dims = ['nasal','diaphragm','rhythm','tension','reactivity'];
+  var dimScores = {};
+
+  dims.forEach(function(d){
+    var qs = QUESTIONS.filter(function(q){return q.dim === d;});
+    var total = 0, count = 0;
+    qs.forEach(function(q){
+      var raw = answers[q.id];
+      if(raw === undefined) raw = 3; // atlanan soru nötr kabul edilir
+      var normalized = q.reverse ? (6 - raw) : raw;
+      total += normalized;
+      count++;
+    });
+    var avg = total / count; // 1..5
+    dimScores[d] = Math.round(((avg - 1) / 4) * 100);
+  });
+
+  var overall = Math.round(dims.reduce(function(s,d){return s + dimScores[d];},0) / dims.length);
+  saveSurveyResult(answers, dimScores, overall);
+
+  // score circle
+  var circumference = 402;
+  var offset = circumference - (overall/100)*circumference;
+  document.getElementById('scoreArc').style.strokeDashoffset = offset;
+  document.getElementById('scoreNum').textContent = overall;
+
+  var title, desc;
+  if(overall >= 80){ title = 'Nefes yapın büyük ölçüde dengeli görünüyor'; desc = 'Doğal nefes referansına oldukça yakınsın. Bu programı ince ayar ve kalıcılık için kullanabilirsin.'; }
+  else if(overall >= 55){ title = 'Nefes yapında iyileşmeye açık belirgin alanlar var'; desc = 'Bazı alışkanlıkların doğal nefes ritminden uzaklaşmış olabilir — bu oldukça yaygın ve geri döndürülebilir.'; }
+  else { title = 'Nefes yapın günlük semptomlarınla güçlü şekilde örtüşüyor'; desc = 'Cevapların, düzenli bir nefes eğitiminden belirgin fayda görebileceğini gösteriyor.'; }
+  document.getElementById('scoreTitle').textContent = title;
+  document.getElementById('scoreDesc').textContent = desc;
+
+  // dimension bars
+  var listEl = document.getElementById('dimList');
+  listEl.innerHTML = '';
+  var sorted = dims.slice().sort(function(a,b){return dimScores[a]-dimScores[b];});
+  dims.forEach(function(d){
+    var score = dimScores[d];
+    var row = document.createElement('div');
+    row.className = 'dim-row';
+    row.innerHTML =
+      '<div class="dim-name">' + DIM_META[d].label + '<small>' + DIM_META[d].desc + '</small></div>' +
+      '<div class="dim-bar-track"><div class="dim-bar-fill" style="width:' + score + '%"></div><div class="dim-bar-ideal"></div></div>' +
+      '<div class="dim-score mono">' + score + ' / 100</div>';
+    listEl.appendChild(row);
+  });
+
+  // focus box: two weakest dims
+  var weakest = sorted.slice(0,2).map(function(d){return DIM_META[d].label;});
+  document.getElementById('focusTitle').textContent = 'Önce şuraya odaklan: ' + weakest.join(' ve ');
+  var focusMap = {
+    nasal:'Burun solunumunu güçlendiren egzersizler ve nazal farkındalık pratikleri programında öncelikli olacak.',
+    diaphragm:'Diyafram/karın nefesini derinleştiren temel egzersizler ilk haftada ağırlıklı olarak yer alacak.',
+    rhythm:'Nefesini düzenli ve öngörülebilir bir ritme oturtan rezonans (coherent) nefes teknikleri öne çıkarılacak.',
+    tension:'Nefesi bedende tutma alışkanlığını azaltan gevşeme ve uzun nefes verme çalışmaları önceliklendirilecek.',
+    reactivity:'Sinir sistemini sakinleştiren, stres anında devreye girebilecek hızlı düzenleme teknikleri öne çıkarılacak.'
+  };
+  document.getElementById('focusText').textContent = sorted.slice(0,2).map(function(d){return focusMap[d];}).join(' ');
+
+  renderWeeks(sorted[0]);
+}
+
+/* ---------------- 21 day program ---------------- */
+var PROGRAM = {
+  1:{title:'Farkındalık ve Temel', days:['Nefesini Fark Et','Burun Kapısını Aç','Karnınla Nefes Al','Sessiz Nefes','Duruş ve Nefes','Uzayan Nefes Verme','Haftayı Bütünle']},
+  2:{title:'Düzenleme', days:['Ritmi Bul','Kare Nefes','Dengeleyici Nefes','Gerginliği Bırak','Sakinleştirici Uzun Çıkış','Odak Nefesi','Haftayı Bütünle']},
+  3:{title:'Güçlendirme & Entegrasyon', days:['Nefes Tutma Kapasitesi','Azaltılmış Nefes Pratiği','Enerji Nefesi','Direnç ve Sükunet','Günlük Hayata Entegrasyon','Kendi Ritmini Oluştur','Bütünleşme ve Devam']}
+};
+
+function renderWeeks(){
+  var mount = document.getElementById('weeksMount');
+  mount.innerHTML = '';
+  [1,2,3].forEach(function(wk){
+    var card = document.createElement('div');
+    card.className = 'week-card';
+    var rows = PROGRAM[wk].days.map(function(title, i){
+      var dayNum = (wk-1)*7 + i + 1;
+      return '<div class="day-row"><span class="day-num mono">' + String(dayNum).padStart(2,'0') + '</span>' + title +
+        '<svg class="lock-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>';
+    }).join('');
+    card.innerHTML = '<div class="wk-eyebrow">Hafta ' + wk + '</div><h4>' + PROGRAM[wk].title + '</h4>' + rows;
+    mount.appendChild(card);
+  });
+}
+
+function unlockProgramUI(){
+  document.getElementById('paywallBox').style.display = 'none';
+  document.getElementById('unlockedPanel').classList.add('active');
+  document.querySelectorAll('.lock-icon').forEach(function(el){ el.style.display = 'none'; });
+  renderFullProgram();
+  loadProgress();
+}
+
+/* ---------------- full day-by-day content ---------------- */
+var PROGRAM_DETAIL = [
+{day:1, week:1, title:'Nefesini Fark Et',
+  morning:{dur:'5 dk', steps:['Rahat otur, gözlerini kapat, 1 dakika sadece yerleşmeye ver.','Bir elini göğsüne, bir elini karnına koy.','3 dakika boyunca nefesini değiştirmeden sadece izle: hangi el daha çok hareket ediyor?','Son 1 dakika: nefesinin hızlı mı yavaş mı, düzenli mi düzensiz mi olduğunu sessizce not et.'], source:'Anapanasati (Budist nefes farkındalığı) + Buteyko kendini gözlem pratiği'},
+  evening:{dur:'5 dk', steps:['Sırtüstü uzan, aynı gözlemi tekrarla.','Nefesinin giriş süresi ile çıkış süresini zihinden say (ör. 3 say - 3 say).','Bugün gün içinde fark ettiğin bir "nefes anı" var mıydı, hatırlamaya çalış.'], source:'Anapanasati'}},
+
+{day:2, week:1, title:'Burun Kapısını Aç',
+  morning:{dur:'5 dk', steps:['Ağzını nazikçe kapat, tüm seans boyunca sadece burnundan nefes al.','Burnun hafif tıkalıysa: normal nefes ver, burnunu tut, ilk nefes alma isteğine kadar birkaç adım yürü, bırak ve sakince burundan nefes al.','5 dakika boyunca sessiz, yavaş, sadece burundan nefes almaya devam et.'], source:'Oxygen Advantage (Patrick McKeown) — nazal solunum pratiği'},
+  evening:{dur:'5 dk', steps:['Otururken ya da bir şey okurken bilinçli olarak sadece burnundan nefes al.','Nefesin sessiz ve fark edilmez olsun; ağzını kapalı tut.','Gün boyunca kaç kez ağzından nefes aldığını fark ettiysen, bunu not et.'], source:'Oxygen Advantage'}},
+
+{day:3, week:1, title:'Karnınla Nefes Al',
+  morning:{dur:'6 dk', steps:['Sırtüstü uzan, dizlerini bük, bir elini karnına koy.','4 saniye burundan al: karnın yükselsin, göğsün sabit kalsın.','6 saniye ağzından ya da burundan yavaşça ver: karnın insin.','Bu döngüyü 8-10 kez tekrarla, sonra 30 saniye normal nefesle dinlen.'], source:'Diyaframatik nefes (klinik solunum terapisi standardı) + Dan Tien nefesi (Taoist gelenek)'},
+  evening:{dur:'6 dk', steps:['Aynı egzersizi bu kez otururken, sırtın dik şekilde tekrarla.','Karnının serbestçe şişip sönmesine izin ver, omuzların hareketsiz kalsın.','10-12 döngü tekrarla.'], source:'Diyaframatik nefes'}},
+
+{day:4, week:1, title:'Sessiz Nefes',
+  morning:{dur:'6 dk', steps:['Rahat otur, normalden biraz daha az hava alacak şekilde nefes al — hafif bir "hava açlığı" hissi normaldir.','Nefesini sessiz, küçük ve sadece burundan tut; zorlamadan 5-6 dakika sürdür.','Amaç nefesini durdurmak değil, onu yumuşatmak ve küçültmek.'], source:'Buteyko Metodu (Konstantin Buteyko) — azaltılmış nefes'},
+  evening:{dur:'6 dk', steps:['Aynı pratiği tekrarla, bu kez gözlerin kapalı.','Zihninde "daha az, daha sessiz" cümlesini tekrarlayarak nefesini yumuşat.'], source:'Buteyko Metodu'}},
+
+{day:5, week:1, title:'Duruş ve Nefes',
+  morning:{dur:'7 dk', steps:['Otur, omuzlarını geriye ve aşağı bırak, çenen hafif içeri.','Boyun ve omuzlarını 10 saniyelik nazik gerdirme hareketleriyle gevşet.','Diyaframatik nefesi (4 al - 6 ver) bu duruşta 8-10 döngü uygula.'], source:'Zen/Tanden nefesi (duruş-nefes bütünlüğü)'},
+  evening:{dur:'7 dk', steps:['Omuz ve çene bölgesine odaklan: gerginlik hissettiğin yeri fark et.','Her nefes verişte o bölgeyi biraz daha gevşetmeyi hayal et.','8-10 döngü tekrarla.'], source:'Zen/Tanden nefesi'}},
+
+{day:6, week:1, title:'Uzayan Nefes Verme',
+  morning:{dur:'7 dk', steps:['4 saniye burundan al, 8 saniye yavaşça ver (nefes verme, almadan uzun olmalı).','8-10 döngü tekrarla, omuzların ve çenen gevşek kalsın.'], source:'Polivagal Teori (Dr. Stephen Porges) — uzun nefes verme ile vagal aktivasyon'},
+  evening:{dur:'7 dk', steps:['Aynı 4-8 oranını yatakta, ışıklar kısıkken tekrarla.','12 döngüye kadar çıkabilirsin, uykuya geçiş için ideal.'], source:'Polivagal Teori'}},
+
+{day:7, week:1, title:'Haftayı Bütünle',
+  morning:{dur:'7 dk', steps:['Sırasıyla uygula: 1 dk nefes gözlemi, 2 dk diyaframatik nefes, 2 dk sessiz/azaltılmış nefes, 2 dk uzun nefes verme (4-8).','Bu akışı tek bir seans gibi düşün, aralarda durmadan geçiş yap.'], source:'Bu hafta öğrenilen tekniklerin bütünleştirilmesi'},
+  evening:{dur:'7 dk', steps:['Aynı akışı tekrarla ve zihinden şunu değerlendir: hafta başına göre nefesin nasıl değişti?','1-2 cümleyle kendine not düş (zihinden ya da yazılı).'], source:'Haftalık entegrasyon'}},
+
+{day:8, week:2, title:'Ritmi Bul',
+  morning:{dur:'8 dk', steps:['5 saniye burundan al, 5 saniye burundan ver — aralarda durma, tutma yok.','Bu dengeli ritmi 8 dakika boyunca kesintisiz sürdürmeye çalış.','Zorlanırsan 4-4 oranına geç, zamanla 5-5\'e çık.'], source:'Rezonans (Coherent) Nefes — Dr. Paul Lehrer & Dr. Richard Gevirtz, HRV rezonans frekansı (~dk\'da 5.5 nefes)'},
+  evening:{dur:'8 dk', steps:['Aynı 5-5 ritmini yatarak tekrarla, gözlerin kapalı.','Nefesin bir sarkaç gibi yumuşakça salındığını hayal et.'], source:'Rezonans Nefes'}},
+
+{day:9, week:2, title:'Kare Nefes',
+  morning:{dur:'8 dk', steps:['4 say al, 4 say tut, 4 say ver, 4 say tut (boş) — bu döngüyü kare çizer gibi tekrarla.','8-10 kare döngüsü tamamla; iş öncesi zihinsel netlik için idealdir.'], source:'Box Breathing (klinik stres yönetimi uygulamaları)'},
+  evening:{dur:'8 dk', steps:['Aynı kareyi bu kez daha yumuşak uygula: 4-3-4-3 (tutmaları kısalt).','Uykudan önce zihni yavaşlatmak için 8 döngü yeterli.'], source:'Box Breathing (yumuşatılmış akşam varyasyonu)'}},
+
+{day:10, week:2, title:'Dengeleyici Nefes',
+  morning:{dur:'8 dk', steps:['Sağ elinin baş parmağıyla sağ burun deliğini kapat, sol burundan yavaşça al.','Şimdi yüzük parmağınla sol deliği kapat, sağ delikten ver.','Sağdan al, sağı kapat, soldan ver — bu bir tam döngüdür.','8-10 döngü, yavaş ve sessiz şekilde tekrarla.'], source:'Pranayama (Yoga geleneği) — Nadi Shodhana (Alternatif Burun Deliği Nefesi)'},
+  evening:{dur:'8 dk', steps:['Aynı Nadi Shodhana döngüsünü daha yavaş bir tempoda, ışıklar kısıkken tekrarla.','12 döngüye kadar uzatabilirsin.'], source:'Nadi Shodhana'}},
+
+{day:11, week:2, title:'Gerginliği Bırak',
+  morning:{dur:'8 dk', steps:['Çeneni 5 saniye sık, sonra nefes vererek tamamen gevşet.','Omuzlarını kulaklarına doğru kaldır, 5 saniye tut, nefes vererek bırak.','Ellerini yumruk yap, sık, nefes vererek aç ve gevşet.','Her bölgeyi bitirdikten sonra 3-4 diyaframatik nefes al.'], source:'Diyaframatik nefes ile birleştirilmiş kademeli kas gevşetme (gevşeme tepkisi)'},
+  evening:{dur:'8 dk', steps:['Aynı gerginlik-bırakma sırasını ayaklardan başlayarak yukarı doğru tüm vücuda uygula.','Her bölgede tutmadan önce nefes al, bırakırken nefes ver.'], source:'Kademeli kas gevşetme'}},
+
+{day:12, week:2, title:'Sakinleştirici Uzun Çıkış',
+  morning:{dur:'9 dk', steps:['4 say burundan al, 2 say yumuşakça tut, 10 say yavaşça ver.','Bu oranı zorlamadan 8-10 döngü sürdür; nefes verme neredeyse fark edilmez olmalı.'], source:'Polivagal temelli uzun nefes verme (6. günün ileri seviyesi)'},
+  evening:{dur:'9 dk', steps:['Aynı 4-2-10 oranını yatakta tekrarla, 10-12 döngüye kadar uzat.','Uyku öncesi en etkili seanslardan biridir.'], source:'Polivagal Teori'}},
+
+{day:13, week:2, title:'Odak Nefesi',
+  morning:{dur:'9 dk', steps:['Burnundan al, gırtlağını hafifçe daraltarak "okyanus sesi" çıkaracak şekilde nefes al ve ver.','Bu sesli, kontrollü nefesi 9 dakika sürdür; zihnin dağıldığında sese odaklan.'], source:'Pranayama — Ujjayi (Okyanus Nefesi)'},
+  evening:{dur:'9 dk', steps:['Kısa bir Ujjayi seansıyla başla (2 dk), ardından 4-8 uzun nefes verme oranına geç.','Zihinsel "gün kapanışı" niyeti taşı.'], source:'Ujjayi + uzun nefes verme kombinasyonu'}},
+
+{day:14, week:2, title:'Haftayı Bütünle',
+  morning:{dur:'9 dk', steps:['Bu haftadan en çok fayda gördüğün tekniği seç (Rezonans, Kare Nefes, Nadi Shodhana ya da Ujjayi).','Onu 9 dakika boyunca tam odaklanmayla uygula.'], source:'Kişiselleştirilmiş haftalık entegrasyon'},
+  evening:{dur:'9 dk', steps:['Aynı tekniği akşam versiyonunda tekrarla.','Zihninden şunu değerlendir: bu hafta hangi alanda değişim hissettin?'], source:'Haftalık entegrasyon'}},
+
+{day:15, week:3, title:'Nefes Tutma Kapasitesi',
+  morning:{dur:'8 dk', steps:['Normal bir nefes verişin ardından burnunu tut.','İlk nefes alma isteğini (rahatsızlık değil, ilk dürtü) hissettiğin ana kadar bekle ve saniyeyi say — buna "kontrol duraklaması" denir.','Bırak, 1 dakika normal nefes al, 3 kez tekrarla ve sayıları not et.'], source:'Buteyko Kontrol Duraklaması (Control Pause) ölçümü', safety:true},
+  evening:{dur:'8 dk', steps:['Aynı ölçümü akşam tekrarla, sabahki sayınla karşılaştır.','Zorlamadan, nazikçe yaklaş — amaç rekor değil, farkındalık.'], source:'Buteyko Kontrol Duraklaması', safety:true}},
+
+{day:16, week:3, title:'Azaltılmış Nefes Pratiği',
+  morning:{dur:'9 dk', steps:['4. günün sessiz nefesini bu kez 9 dakikaya uzat.','Hafif hava açlığı hissini nazikçe kabul et, panik etmeden nefesini küçük tut.','Zorlanırsan birkaç normal nefesle dinlen, sonra devam et.'], source:'Buteyko Metodu — ilerletilmiş azaltılmış nefes', safety:true},
+  evening:{dur:'9 dk', steps:['Aynı pratiği daha yavaş bir tempoda, yatmadan önce tekrarla.'], source:'Buteyko Metodu', safety:true}},
+
+{day:17, week:3, title:'Enerji Nefesi',
+  morning:{dur:'8 dk', steps:['Rahat otur, sırtın dik. Burnundan pasif şekilde al, karnından kısa ve hafif keskin nefesler vererek 20-25 tekrar yap.','Bir tur bitince normal nefesle 30 saniye dinlen, toplam 3-4 tur yap.','Baş dönmesi hissedersen hemen dur ve normal nefese dön.'], source:'Kapalabhati (Pranayama) — yumuşatılmış/temkinli versiyon', safety:true},
+  evening:{dur:'8 dk', steps:['Akşam enerjilendirici nefes yapılmaz — bunun yerine dengeleyici, sakinleştirici 4-8 uzun nefes verme tekniğini uygula.','Amaç: gün içindeki enerjiyi akşama sakinliğe çevirmek.'], source:'Dengeleme (Polivagal temelli)'}},
+
+{day:18, week:3, title:'Direnç ve Sükunet',
+  morning:{dur:'9 dk', steps:['1 dakika hafif enerjilendirici nefes (17. gün gibi, daha kısa).','Ardından hemen 4-8 uzun nefes vermeye geç ve bedenin sakinleşmesini gözlemle.','Bu geçişi 2-3 kez tekrarla: kısa uyarılma, ardından bilinçli sakinleşme.'], source:'Kontrollü strese maruz kalma + toparlanma prensibi (Wim Hof Metodu\'ndan esinlenilmiş, temkinli versiyon)', safety:true},
+  evening:{dur:'9 dk', steps:['Sadece sakinleştirici kısmı uygula: 4-8 uzun nefes verme, 10-12 döngü.'], source:'Polivagal temelli sakinleşme'}},
+
+{day:19, week:3, title:'Günlük Hayata Entegrasyon',
+  morning:{dur:'9 dk', steps:['Güne başlamadan önce en sevdiğin tekniği seç ve 3 dakika uygula.','Bugün belirli bir anı (ör. toplantı öncesi, telefon açmadan önce) "tetikleyici" olarak seç ve o anda 3 nefeslik kare nefes uygulamayı planla.'], source:'Alışkanlık çapalama (integratif uygulama)'},
+  evening:{dur:'9 dk', steps:['Yatmadan önceki rutinine sabit bir nefes tekniği ekle (ör. 4-8 uzun nefes verme, 10 döngü).','Bunu her akşam aynı sırada yapmayı hedefle — beden zamanla bunu bir sinyal olarak tanır.'], source:'Alışkanlık çapalama'}},
+
+{day:20, week:3, title:'Kendi Ritmini Oluştur',
+  morning:{dur:'10 dk', steps:['21 gün boyunca öğrendiğin tekniklerden 2-3 tanesini seç.','Kendi sırana göre birleştir: örn. 2 dk gözlem, 4 dk diyaframatik, 4 dk rezonans nefes.','Bu kendi kişisel "sabah rutinini" oluştur.'], source:'Kişiselleştirilmiş entegrasyon'},
+  evening:{dur:'10 dk', steps:['Aynı şekilde kendi akşam rutinini oluştur — genellikle daha yavaş ve daha uzun nefes vermeye ağırlık ver.'], source:'Kişiselleştirilmiş entegrasyon'}},
+
+{day:21, week:3, title:'Bütünleşme ve Devam',
+  morning:{dur:'10 dk', steps:['Kişisel sabah rutinini uygula.','15. günde ölçtüğün kontrol duraklamasını tekrar ölç ve karşılaştır.'], source:'Buteyko Kontrol Duraklaması — karşılaştırmalı ölçüm', safety:true},
+  evening:{dur:'10 dk', steps:['Kişisel akşam rutinini uygula.','21 günün başında ve şimdi nasıl hissettiğini kısaca karşılaştır.','Devam planı: bu rutini haftada en az 3-4 kez, günde en az 10 dakika sürdürmeyi hedefle.'], source:'Uzun vadeli sürdürme planı'}}
+];
+
+var openDay = null;
+function renderFullProgram(){
+  var mount = document.getElementById('fullProgramMount');
+  mount.innerHTML = '';
+  PROGRAM_DETAIL.forEach(function(d){
+    var card = document.createElement('div');
+    card.className = 'day-accordion';
+    card.id = 'acc-' + d.day;
+    var safetyMorning = d.morning.safety ? ' ⚠' : '';
+    var safetyEvening = d.evening.safety ? ' ⚠' : '';
+    var cpMorning = d.morning.safety ? '<div style="margin-top:10px;display:flex;align-items:center;gap:8px;"><input type="number" min="0" placeholder="saniye" id="cp-'+d.day+'-morning" style="width:70px;padding:6px 8px;border-radius:6px;border:1px solid var(--line);font-size:12.5px;"><button class="link-btn" style="font-size:12px;" onclick="submitCP('+d.day+',\'morning\')">Kontrol duraklamasını kaydet</button></div>' : '';
+    var cpEvening = d.evening.safety ? '<div style="margin-top:10px;display:flex;align-items:center;gap:8px;"><input type="number" min="0" placeholder="saniye" id="cp-'+d.day+'-evening" style="width:70px;padding:6px 8px;border-radius:6px;border:1px solid var(--line);font-size:12.5px;"><button class="link-btn" style="font-size:12px;" onclick="submitCP('+d.day+',\'evening\')">Kontrol duraklamasını kaydet</button></div>' : '';
+    card.innerHTML =
+      '<button class="day-accordion-head" onclick="toggleDay(' + d.day + ')">' +
+        '<span class="dnum">GÜN ' + String(d.day).padStart(2,'0') + '</span>' +
+        '<span class="dtitle">' + d.title + '</span>' +
+        '<span class="dweek">Hafta ' + d.week + '</span>' +
+        '<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>' +
+      '</button>' +
+      '<div class="day-accordion-body"><div class="day-sessions">' +
+        '<div class="session-block"><div class="session-label"><span>☀ Sabah</span><span>' + d.morning.dur + safetyMorning + '</span></div>' +
+          '<ol>' + d.morning.steps.map(function(s){return '<li>'+s+'</li>';}).join('') + '</ol>' +
+          '<div class="session-source">Kaynak: ' + d.morning.source + '</div>' + cpMorning +
+          '<label style="display:flex;align-items:center;gap:8px;margin-top:12px;font-size:12.5px;color:var(--ink-soft);"><input type="checkbox" id="chk-'+d.day+'-morning" onchange="markDayComplete('+d.day+',\'morning\')"> Tamamlandı</label></div>' +
+        '<div class="session-block"><div class="session-label"><span>☾ Akşam</span><span>' + d.evening.dur + safetyEvening + '</span></div>' +
+          '<ol>' + d.evening.steps.map(function(s){return '<li>'+s+'</li>';}).join('') + '</ol>' +
+          '<div class="session-source">Kaynak: ' + d.evening.source + '</div>' + cpEvening +
+          '<label style="display:flex;align-items:center;gap:8px;margin-top:12px;font-size:12.5px;color:var(--ink-soft);"><input type="checkbox" id="chk-'+d.day+'-evening" onchange="markDayComplete('+d.day+',\'evening\')"> Tamamlandı</label></div>' +
+      '</div></div>';
+    mount.appendChild(card);
+  });
+}
+
+function submitCP(dayNum, session){
+  var input = document.getElementById('cp-' + dayNum + '-' + session);
+  var seconds = parseInt(input.value, 10);
+  if(isNaN(seconds) || seconds < 0){ return; }
+  logControlPause(dayNum, session, seconds);
+  input.style.borderColor = 'var(--sage)';
+  input.disabled = true;
+}
+
+
+function toggleDay(dayNum){
+  var el = document.getElementById('acc-' + dayNum);
+  var isOpen = el.classList.contains('open');
+  if(isOpen){
+    el.classList.remove('open');
+  } else {
+    el.classList.add('open');
+  }
+}
+
+initSupabase();
+renderQuestion();
+</script>
+</body>
+</html>
